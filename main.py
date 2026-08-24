@@ -31,3 +31,17 @@ if __name__ == "__main__":
     t = Thread(target=run)
     t.start()
     bot.run(os.environ['DISCORD_TOKEN'])
+@bot.event
+async def on_ready():
+    print(f'機器人已成功登入為 {bot.user}')
+    
+    # 設定狀態（如果你想要的話）
+    activity = discord.Game(name="/help | 機器人運行中")
+    await bot.change_presence(status=discord.Status.online, activity=activity)
+
+    # 同步斜線指令
+    try:
+        synced = await bot.tree.sync()
+        print(f"成功同步了 {len(synced)} 個斜線指令！")
+    except Exception as e:
+        print(f"同步指令失敗: {e}")
