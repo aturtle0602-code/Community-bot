@@ -45,3 +45,6 @@ async def on_ready():
         print(f"成功同步了 {len(synced)} 個斜線指令！")
     except Exception as e:
         print(f"同步指令失敗: {e}")
+@bot.tree.command(name="hello", description="跟機器人打招呼")
+async def hello(interaction: discord.Interaction):
+    await interaction.response.send_message(f"哈囉！{interaction.user.name}，我在 Pella 上運行中！")
